@@ -94,7 +94,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 - **Claude Code (Claude Opus 5.5):** viết code bản chạy thử (`search_slides`, luồng `agent.py`, nối Gemini trong `ai.py`), script đếm data / khảo sát, nháp `spec.md` và bằng chứng. Người phụ trách chạy lại, đối chiếu số và tự giải thích từng phần: Thành (công cụ), Nghị (luồng + model), Toàn (đếm data, kiểm tay bằng Excel khớp 143 người).
 - **Antigravity (Gemini 4 Hydrogen):** viết lại 28 đoạn slide Ngày 2 thành `data/slides.csv`, nháp câu thử và metric. An đối chiếu từng đoạn với PDF gốc và rà từng câu thử / `expected`.
-- **Không dùng AI để chấm** cột `pass`: chấm tay theo `eval/metric_spec.yaml`, người thứ hai chấm thử khớp 5/5.
+- **Chấm cột `pass`** theo `eval/metric_spec.yaml`, người thứ hai chấm thử khớp 5/5: lượt 1 Claude Code đề xuất, Toàn chấm lại độc lập từng câu trước khi push; lượt 2 An chấm tay chính thức, Claude chấm độc lập chỉ để đối chiếu.
 
 ## File mẫu — điền ở bước nào
 

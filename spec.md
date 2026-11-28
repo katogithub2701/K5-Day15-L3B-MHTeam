@@ -1,7 +1,7 @@
 # AI SPEC — Trợ lý hỏi đáp trên slide bài giảng LMS · Nhóm MHTeam · Phòng C401 · Zone 4
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
-> Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
+> Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới.
 
 Track: [x] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: hướng A1 (tutor có căn cứ) áp vào slide bài giảng trên LMS AI Thực chiến — học viên xem trước slide gặp chỗ không hiểu mà không có ai để hỏi ngay
 Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/preclass/` (đào bằng chứng; repo chỉ có số đã tổng hợp + script `evidence/count.py`)
@@ -161,7 +161,7 @@ Lỗi đã biết trước lượt 1 (không sửa trước khi chạy): câu m�
 
 ## §10. Phân công & changelog
 - Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): **Cặp X (code):** Lã Quốc Nghị (đội trưởng) — điều phối, nối model, luồng `agent.py`, cải tiến lượt 2, giao diện `web.py` · Nguyễn Quang Thành — công cụ `search_slides`, mô phỏng chi phí (`cost/`). **Cặp Y (bằng chứng + đánh giá):** Nguyễn Quốc Toàn — khảo sát, đào data, bằng chứng (`evidence/`), video demo · Hoàng Đức An — dữ liệu slide (`data/`), bộ câu thử, metric, chấm và báo cáo đánh giá (`eval/`). Chấm `pass` lượt 1 và lượt 2: An + Toàn.
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`): **Claude Code** viết code (`search_slides`, `agent.py`, `ai.py`, `web.py`), script đếm data / khảo sát và nháp `spec.md`, bằng chứng — người phụ trách chạy lại, đối chiếu số và tự giải thích được phần của mình. **Antigravity (Gemini)** viết lại 28 trang slide Ngày 2 thành `data/slides.csv` và nháp câu thử, metric — An đối chiếu với slide gốc. **Không dùng AI chấm `pass`**: chấm tay theo `eval/metric_spec.yaml`.
+- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`): **Claude Code** viết code (`search_slides`, `agent.py`, `ai.py`, `web.py`), script đếm data / khảo sát và nháp `spec.md`, bằng chứng — người phụ trách chạy lại, đối chiếu số và tự giải thích được phần của mình. **Antigravity (Gemini)** viết lại 28 trang slide Ngày 2 thành `data/slides.csv` và nháp câu thử, metric — An đối chiếu với slide gốc. **Chấm `pass`:** lượt 1 Claude Code đề xuất `pass` + `ghi_chu` theo `eval/metric_spec.yaml`, Toàn chấm lại độc lập từng câu trước khi push (18/24); lượt 2 An chấm tay chính thức (21/24), Claude chấm độc lập chỉ để đối chiếu (khớp 22/24).
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -178,3 +178,4 @@ Lỗi đã biết trước lượt 1 (không sửa trước khi chạy): câu m�
 | Thời điểm | Đổi gì | Vì sao |
 |---|---|---|
 | 28/11 ~20:10 | Dọn phần còn sót của khung: bỏ 2 dòng chú thích khung đầu `README.md`; điền mục "Quy ước của nhóm" và bỏ dòng chú thích khung ở `AGENTS.md`; ghi "Không dùng" ở dòng sinh data synthetic của `docs/ai-usage.md`. Không đổi code, prompt, câu thử, chuẩn "đạt", số bằng chứng hay kết quả các lượt đã chạy | Checklist guide 5.2: repo đủ và đúng trước hạn 23:59; các chỗ `__` / chú thích khung còn sót sau CP4 |
+| 28/11 ~20:40 | Sửa dòng "Dùng AI" ở §10 và `README.md`: bỏ câu "Không dùng AI chấm `pass`", ghi đúng cách chấm lượt 1 (Claude đề xuất, Toàn chấm lại độc lập) và lượt 2 (An chấm tay, Claude chỉ đối chiếu); bỏ dòng hướng dẫn khung ở đầu `spec.md`; ghi "Không dùng" ở dòng rà câu hỏi khảo sát của `docs/ai-usage.md`. Không đổi kết quả `pass` của lượt nào | §10 mâu thuẫn với `docs/ai-usage.md` (dòng "Chấm cột `pass` bằng LLM") — khai cho khớp, không để thành giấu việc dùng AI |
